@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>我的笔记</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- docsify 主题 -->
+  <link rel="stylesheet" href="https://unpkg.com/docsify@4/lib/themes/vue.css">
+</head>
+
+<body>
+  <div id="app"></div>
+
+  <script>
+    window.$docsify = {
+      name: '我的笔记',
+      loadSidebar: true,
+
+      alias: {
+        '/.*/_sidebar.md': '/_sidebar.md'
+      }
+    };
+  </script>
+
+  <!-- docsify -->
+  <script src="https://unpkg.com/docsify@4/lib/docsify.min.js"></script>
+
+  <!-- ================= MERMAID（稳定版） ================= -->
+  <script src="https://unpkg.com/mermaid/dist/mermaid.min.js"></script>
+
+  <script src="https://unpkg.com/docsify-mermaid@latest/dist/docsify-mermaid.js"></script>
+
+  <script>
+
+    // 初始化 Mermaid
+
+    mermaid.initialize({ startOnLoad: true });
+
+  </script>
+
+  <!-- ================= MATHJAX（LaTeX） ================= -->
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$']]
+      }
+    };
+  </script>
+
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+  <script>
+    window.$docsify.plugins = (window.$docsify.plugins || []).concat(function (hook) {
+      hook.doneEach(function () {
+        if (window.MathJax && MathJax.typesetPromise) {
+          MathJax.typesetPromise();
+        }
+      });
+    });
+  </script>
+
+</body>
+</html>
